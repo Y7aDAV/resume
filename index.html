@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Narendra Yadav - Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bg-dark: #050816;
+        --bg-light: #0f172a;
+        --accent: #6366f1;
+        --accent-soft: rgba(99, 102, 241, 0.15);
+        --text-main: #e5e7eb;
+        --text-muted: #9ca3af;
+        --card-bg: #111827;
+        --shadow-soft: 0 15px 30px rgba(0, 0, 0, 0.35);
+        --radius-lg: 14px;
+        --transition-fast: 0.3s ease;
+        --transition-slow: 0.6s ease;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        background: radial-gradient(
+          circle at top,
+          #1f2937 0,
+          #020617 45%,
+          #000 100%
+        );
+        color: var(--text-main);
+        line-height: 1.6;
+      }
+
+      /* Navigation */
+      .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 1rem 5%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        backdrop-filter: blur(18px);
+        background: linear-gradient(
+          to bottom,
+          rgba(3, 7, 18, 0.9),
+          rgba(3, 7, 18, 0.3)
+        );
+        border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+        z-index: 100;
+      }
+
+      .logo {
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+      }
+
+      .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 1.5rem;
+      }
+
+      .nav-links a {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 0.95rem;
+        position: relative;
+        transition: color var(--transition-fast);
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -4px;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #22c55e, #3b82f6, #a855f7);
+        border-radius: 999px;
+        transition: width var(--transition-fast);
+      }
+
+      .nav-links a:hover {
+        color: var(--text-main);
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .nav-toggle {
+        display: none;
+        background: transparent;
+        border: none;
+        color: var(--text-main);
+        font-size: 1.5rem;
+      }
+
+      /* Hero */
+      .hero {
+        min-height: 100vh;
+        padding: 6rem 5% 4rem;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        width: 450px;
+        height: 450px;
+        background: radial-gradient(
+          circle,
+          rgba(56, 189, 248, 0.35),
+          transparent 70%
+        );
+        top: -120px;
+        right: -80px;
+        opacity: 0.7;
+        animation: float 10s ease-in-out infinite alternate;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        width: 380px;
+        height: 380px;
+        background: radial-gradient(
+          circle,
+          rgba(129, 140, 248, 0.32),
+          transparent 70%
+        );
+        bottom: -120px;
+        left: -80px;
+        opacity: 0.8;
+        filter: blur(2px);
+        animation: float 12s ease-in-out infinite alternate-reverse;
+      }
+
+      .hero-content {
+        max-width: 540px;
+        position: relative;
+        z-index: 1;
+        padding: 2.5rem 2.5rem 2.5rem 2rem;
+        border-radius: 24px;
+        background: radial-gradient(
+          circle at top left,
+          rgba(15, 23, 42, 0.95),
+          rgba(3, 7, 18, 0.98)
+        );
+        box-shadow: 0 20px 60px rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        backdrop-filter: blur(18px);
+      }
+
+      .hero-content h1 {
+        font-size: clamp(2.4rem, 3vw + 1.2rem, 3.1rem);
+        margin-bottom: 0.4rem;
+      }
+
+      .hero-content h1 span {
+        background: linear-gradient(120deg, #22c55e, #3b82f6, #a855f7);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .typing-text {
+        font-size: 1rem;
+        color: var(--text-muted);
+        min-height: 24px;
+      }
+
+      .header-buttons {
+        margin-top: 15px;
+        display: flex;
+        gap: 1rem;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.75rem 1.6rem;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        font-size: 0.95rem;
+        cursor: pointer;
+        text-decoration: none;
+        gap: 0.4rem;
+        transition: transform var(--transition-fast),
+          box-shadow var(--transition-fast), background var(--transition-fast),
+          border-color var(--transition-fast), color var(--transition-fast);
+      }
+
+      .primary-btn {
+        background: radial-gradient(
+          circle at top left,
+          #22c55e,
+          #3b82f6,
+          #a855f7
+        );
+        color: #f9fafb;
+        box-shadow: 0 12px 30px rgba(37, 99, 235, 0.6);
+      }
+
+      .primary-btn:hover {
+        transform: translateY(-1px) scale(1.02);
+        box-shadow: 0 18px 40px rgba(37, 99, 235, 0.85);
+      }
+
+      .secondary-btn {
+        background: rgba(15, 23, 42, 0.7);
+        border-color: rgba(148, 163, 184, 0.4);
+        color: var(--text-main);
+      }
+
+      .secondary-btn:hover {
+        background: rgba(15, 23, 42, 0.95);
+        transform: translateY(-1px);
+      }
+
+      /* Sections */
+      .section {
+        padding: 4.5rem 5%;
+        position: relative;
+      }
+
+      .section-alt {
+        background: radial-gradient(
+          circle at top,
+          rgba(15, 23, 42, 0.9),
+          rgba(15, 23, 42, 0.98)
+        );
+      }
+
+      .container {
+        max-width: 960px;
+        margin: 0 auto;
+      }
+
+      .section h2 {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+      }
+
+      .section p {
+        color: var(--text-muted);
+      }
+
+      /* Center profile image */
+      .about-center {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+
+      .profile-pic {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 4px solid #3b82f6;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .profile-pic img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Resume Details */
+      .resume-section {
+        margin-top: 2rem;
+      }
+
+      .resume-item {
+        margin-bottom: 2rem;
+        padding: 1.5rem;
+        background: radial-gradient(
+          circle at top left,
+          rgba(15, 23, 42, 0.96),
+          rgba(15, 23, 42, 0.99)
+        );
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(55, 65, 81, 0.8);
+      }
+
+      .resume-item h3 {
+        margin-bottom: 0.5rem;
+        color: #3b82f6;
+      }
+
+      .resume-item .subtitle {
+        color: #94a3b8;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .resume-item .details {
+        color: var(--text-muted);
+      }
+
+      .resume-item ul {
+        padding-left: 1.5rem;
+        margin-top: 0.5rem;
+      }
+
+      .resume-item li {
+        margin-bottom: 0.5rem;
+        color: var(--text-muted);
+      }
+
+      /* Projects grid */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+      }
+
+      .card {
+        background: radial-gradient(
+          circle at top left,
+          rgba(15, 23, 42, 0.96),
+          rgba(15, 23, 42, 0.99)
+        );
+        padding: 1.4rem 1.3rem;
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(55, 65, 81, 0.8);
+        box-shadow: var(--shadow-soft);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at top,
+          rgba(59, 130, 246, 0.12),
+          transparent 60%
+        );
+        opacity: 0;
+        transition: opacity var(--transition-fast);
+      }
+
+      .card h3 {
+        margin-bottom: 0.5rem;
+      }
+
+      .card p {
+        color: var(--text-muted);
+      }
+
+      /* Hover effects */
+      .hover-raise {
+        transition: transform var(--transition-fast),
+          box-shadow var(--transition-fast), border-color var(--transition-fast);
+      }
+
+      .hover-raise:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 45px rgba(15, 23, 42, 0.9);
+        border-color: rgba(96, 165, 250, 0.9);
+      }
+
+      .hover-raise:hover::before {
+        opacity: 1;
+      }
+
+      /* Skills Section */
+      .skills-simple {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+
+      .skill-tag {
+        display: inline-block;
+        padding: 0.6rem 1.2rem;
+        background: rgba(59, 130, 246, 0.15);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        border-radius: 50px;
+        font-size: 0.9rem;
+        color: #93c5fd;
+        transition: all 0.3s ease;
+      }
+
+      .skill-tag:hover {
+        background: rgba(59, 130, 246, 0.25);
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
+      }
+
+      /* Contact form */
+      .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+
+      .contact-form input,
+      .contact-form textarea {
+        padding: 0.75rem 0.9rem;
+        border-radius: 0.75rem;
+        border: 1px solid rgba(55, 65, 81, 0.9);
+        background: rgba(15, 23, 42, 0.95);
+        color: var(--text-main);
+        outline: none;
+        transition: border-color var(--transition-fast),
+          box-shadow var(--transition-fast), transform var(--transition-fast),
+          background var(--transition-fast);
+      }
+
+      .contact-form input:focus,
+      .contact-form textarea:focus {
+        border-color: rgba(96, 165, 250, 0.9);
+        box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.7);
+        transform: translateY(-1px);
+        background: rgba(15, 23, 42, 1);
+      }
+
+      /* Footer */
+      .footer {
+        padding: 1.5rem 5%;
+        text-align: center;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        border-top: 1px solid rgba(55, 65, 81, 0.6);
+        background: rgba(3, 7, 18, 0.98);
+      }
+
+      /* Contact Info */
+      .contact-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        margin-top: 1rem;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--text-muted);
+      }
+
+      .contact-icon {
+        color: #3b82f6;
+      }
+
+      /* Basic animations */
+      @keyframes float {
+        0% {
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+        100% {
+          transform: translate3d(20px, -25px, 0) scale(1.05);
+        }
+      }
+
+      .fade-in {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeInUp 1.1s var(--transition-slow) forwards;
+      }
+
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .slide-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+      }
+
+      /* Slide-in on scroll */
+      .slide-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Responsive nav */
+      @media (max-width: 768px) {
+        .nav-links {
+          position: absolute;
+          top: 60px;
+          right: 5%;
+          flex-direction: column;
+          background: rgba(15, 23, 42, 0.98);
+          padding: 1rem 1.2rem;
+          border-radius: 1rem;
+          box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+          border: 1px solid rgba(55, 65, 81, 0.9);
+          transform-origin: top right;
+          transform: scale(0.9);
+          opacity: 0;
+          pointer-events: none;
+          transition: opacity var(--transition-fast),
+            transform var(--transition-fast);
+        }
+
+        .nav-links.show {
+          opacity: 1;
+          transform: scale(1);
+          pointer-events: auto;
+        }
+
+        .nav-toggle {
+          display: block;
+        }
+
+        .header-buttons {
+          flex-direction: column;
+        }
+
+        .skills-simple {
+          gap: 0.8rem;
+        }
+
+        .skill-tag {
+          padding: 0.5rem 1rem;
+          font-size: 0.85rem;
+        }
+
+        .contact-info {
+          flex-direction: column;
+          gap: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero" id="home">
+      <nav class="nav">
+        <div class="logo">Narendra</div>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle">☰</button>
+      </nav>
+
+      <div class="hero-content fade-in">
+        <h1>Hello, I'm <span>Narendra Yadav</span></h1>
+        <p id="typing-text" class="typing-text"></p>
+
+        <div class="header-buttons">
+          <a href="#" class="btn primary-btn" id="downloadResume"
+            >Download Resume (PDF)</a
+          >
+          <a href="#contact" class="btn secondary-btn">Contact Me</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="about" class="section">
+        <div class="container slide-up">
+          <div class="about-center">
+            <div class="profile-pic">
+              <img src="naren.jpg" alt="Narendra Yadav" />
+            </div>
+          </div>
+
+          <h2>About Me</h2>
+          <p>
+            Driven by curiosity for technology and real-world problem solving, I
+            seek opportunities that help me translate my academic knowledge into
+            practical software development experience while contributing
+            positively to the team and organisation.
+          </p>
+
+          <div class="contact-info">
+            <div class="contact-item">
+              <span class="contact-icon">📍</span>
+              <span>Sri Vijaya Puram, Andaman & Nicobar Islands</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">📞</span>
+              <span>+91 6296463498</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">✉</span>
+              <span>ny2361315@gmail.com</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="education" class="section section-alt">
+        <div class="container slide-up">
+          <h2>Education</h2>
+
+          <div class="resume-section">
+            <div class="resume-item hover-raise">
+              <h3>B.E – Computer Science Engineering</h3>
+              <div class="subtitle">Malnad College of Engineering, Hassan</div>
+              <div class="details">CGPA: 7.26</div>
+            </div>
+
+            <div class="resume-item hover-raise">
+              <h3>12th Grade</h3>
+              <div class="subtitle">Khalsa Public Senior Secondary School</div>
+              <div class="details">Percentage: 84%</div>
+            </div>
+
+            <div class="resume-item hover-raise">
+              <h3>10th Grade</h3>
+              <div class="subtitle">
+                Government Model Senior Secondary School
+              </div>
+              <div class="details">Percentage: 70%</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="section">
+        <div class="container slide-up">
+          <h2>Technical Skills</h2>
+
+          <div class="skills-simple">
+            <span class="skill-tag">C</span>
+            <span class="skill-tag">C++</span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">CSS</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">MySQL</span>
+            <span class="skill-tag">VS Code</span>
+            <span class="skill-tag">OOP</span>
+            <span class="skill-tag">DSA</span>
+            <span class="skill-tag">OS Basics</span>
+          </div>
+
+          <h2 style="margin-top: 2rem">Certifications</h2>
+          <div class="resume-item hover-raise">
+            <h3>Social Network Analysis</h3>
+            <div class="subtitle">NPTEL</div>
+          </div>
+
+          <h2 style="margin-top: 2rem">Co-Curricular Activities</h2>
+          <ul>
+            <li>
+              Participated in a 6-hour hackathon hosted by the DevOps team at
+              MCE
+            </li>
+            <li>
+              Participated in a 3-day Ideathon hosted by the IUCEE Club at MCE
+            </li>
+          </ul>
+
+          <h2 style="margin-top: 2rem">Hobbies & Interests</h2>
+          <p>
+            Listening to music, geopolitics, defence information, global affairs
+          </p>
+
+          <h2 style="margin-top: 2rem">Languages Known</h2>
+          <p>English, Hindi, Bhojpuri, Basic Kannada</p>
+        </div>
+      </section>
+
+      <section id="contact" class="section section-alt">
+        <div class="container slide-up">
+          <h2>Contact Me</h2>
+          <p>
+            Feel free to reach out for opportunities or just a friendly hello!
+          </p>
+          <form class="contact-form" id="contactForm">
+            <input type="text" placeholder="Your Name" required id="name" />
+            <input type="email" placeholder="Your Email" required id="email" />
+            <textarea
+              rows="4"
+              placeholder="Your Message"
+              required
+              id="message"
+            ></textarea>
+            <button type="submit" class="btn secondary-btn">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© 2025 Narendra Yadav. All rights reserved.</p>
+    </footer>
+
+    <script>
+            // Mobile navigation toggle
+            const navToggle = document.getElementById("navToggle");
+            const navLinks = document.querySelector(".nav-links");
+
+            navToggle.addEventListener("click", () => {
+              navLinks.classList.toggle("show");
+            });
+
+            navLinks.addEventListener("click", (e) => {
+              if (e.target.tagName === "A") {
+                navLinks.classList.remove("show");
+              }
+            });
+
+            // Slide-up sections on scroll
+            const slideUpElements = document.querySelectorAll(".slide-up");
+
+            const observer = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                  }
+                });
+              },
+              { threshold: 0.2 }
+            );
+
+            slideUpElements.forEach((el) => observer.observe(el));
+
+            // Typing effect in header
+            const roles = [
+              "Computer Science Engineer",
+              "Technology Enthusiast",
+              "Problem Solver",
+            ];
+
+            let roleIndex = 0;
+            let charIndex = 0;
+            const typingEl = document.getElementById("typing-text");
+
+            function typeRole() {
+              if (!typingEl) return;
+
+              if (charIndex <= roles[roleIndex].length) {
+                typingEl.textContent = roles[roleIndex].slice(0, charIndex++);
+                setTimeout(typeRole, 100);
+              } else {
+                setTimeout(eraseRole, 1500);
+              }
+            }
+
+            function eraseRole() {
+              if (charIndex >= 0) {
+                typingEl.textContent = roles[roleIndex].slice(0, charIndex--);
+                setTimeout(eraseRole, 60);
+              } else {
+                roleIndex = (roleIndex + 1) % roles.length;
+                setTimeout(typeRole, 400);
+              }
+            }
+
+            typeRole();
+
+            // FIXED PDF DOWNLOAD - REMOVED EMOJIS AND SPECIAL CHARACTERS
+            const downloadBtn = document.getElementById("downloadResume");
+
+            downloadBtn.addEventListener("click", function (e) {
+              e.preventDefault();
+
+              // Check if jsPDF is available
+              if (window.jspdf) {
+                // Use the jsPDF from the global object
+                const { jsPDF } = window.jspdf;
+                generatePDF(jsPDF);
+              } else {
+                // Fallback to text download if jsPDF fails
+                downloadTextResume();
+              }
+            });
+
+            function generatePDF(jsPDF) {
+              const doc = new jsPDF();
+
+              // Set a proper font that supports basic text
+              doc.setFont("helvetica");
+
+              // Header
+              doc.setFontSize(24);
+              doc.setTextColor(59, 130, 246);
+              doc.text("NARENDRA YADAV", 105, 20, { align: "center" });
+
+              doc.setFontSize(12);
+              doc.setTextColor(100, 100, 100);
+              doc.text("Computer Science Engineer", 105, 28, { align: "center" });
+
+              // Contact Info - WITHOUT EMOJIS
+              doc.setFontSize(10);
+              doc.setTextColor(0, 0, 0);
+              doc.text(
+                "Address: Sri Vijaya Puram, Andaman & Nicobar Islands",
+                20,
+                40
+              );
+              doc.text("Phone: +91 6296463498 | Email: ny2361315@gmail.com", 20, 46);
+
+              // Line separator
+              doc.setDrawColor(59, 130, 246);
+              doc.setLineWidth(0.5);
+              doc.line(20, 50, 190, 50);
+
+              // Career Objective
+              doc.setFontSize(14);
+              doc.setTextColor(59, 130, 246);
+              doc.text("CAREER OBJECTIVE", 20, 60);
+              doc.setFontSize(10);
+              doc.setTextColor(0, 0, 0);
+              const objective =
+                "Driven by curiosity for technology and real-world problem solving, I seek opportunities that help me translate my academic knowledge into practical software development experience while contributing positively to the team and organisation.";
+              doc.text(objective, 20, 68, { maxWidth: 170 });
+
+              // Education
+              doc.setFontSize(14);
+              doc.setTextColor(59, 130, 246);
+              doc.text("EDUCATION", 20, 90);
+              doc.setFontSize(10);
+              doc.setTextColor(0, 0, 0);
+
+              // B.E
+              doc.setFont(undefined, "bold");
+              doc.text("B.E - Computer Science Engineering", 20, 100);
+              doc.setFont(undefined, "normal");
+              doc.text("Malnad College of Engineering, Hassan", 25, 106);
+              doc.text("CGPA: 7.26", 25, 112);
+
+              // 12th
+              doc.setFont(undefined, "bold");
+              doc.text("12th Grade", 20, 122);
+              doc.setFont(undefined, "normal");
+              doc.text("Khalsa Public Senior Secondary School", 25, 128);
+              doc.text("Percentage: 84%", 25, 134);
+
+              // 10th
+              doc.setFont(undefined, "bold");
+              doc.text("10th Grade", 20, 144);
+              doc.setFont(undefined, "normal");
+              doc.text("Government Model Senior Secondary School", 25, 150);
+              doc.text("Percentage: 70%", 25, 156);
+
+              // Technical Skills
+              doc.setFontSize(14);
+              doc.setTextColor(59, 130, 246);
+              doc.text("TECHNICAL SKILLS", 20, 170);
+              doc.setFontSize(10);
+              doc.setTextColor(0, 0, 0);
+
+              doc.text("Programming Languages: C, C++, Java, Python", 20, 178);
+              doc.text("Web Technologies: HTML, CSS, JavaScript", 20, 184);
+              doc.text("Database: MySQL", 20, 190);
+              doc.text("Tools: VS Code", 20, 196);
+              doc.text(
+                "Core CS Concepts: OOP, DSA, OS basics, Networks basics",
+                20,
+                202
+              );
+
+              // Certification
+              doc.setFontSize(14);
+              doc.setTextColor(59, 130, 246);
+              doc.text("CERTIFICATION", 20, 215);
+              doc.setFontSize(10);
+              doc.setTextColor(0, 0, 0);
+              doc.text("Social Network Analysis - NPTEL", 20, 223);
+
+              // Co-Curricular Activities
+              doc.setFontSize(14);
+              doc.setTextColor(59, 130, 246);
+              doc.text("CO-CURRICULAR ACTIVITIES", 20, 235);
+              doc.setFontSize(10);
+              doc.setTextColor(0, 0, 0);
+              doc.text("Participated in 6-hour hackathon at MCE", 20, 243);
+              doc.text("Participated in 3-day Ideathon at MCE", 20, 249);
+
+              // Languages & Hobbies
+              doc.setFontSize(14);
+              doc.setTextColor(59, 130, 246);
+              doc.text("LANGUAGES KNOWN", 110, 170);
+              doc.setFontSize(10);
+              doc.setTextColor(0, 0, 0);
+              doc.text("English", 110, 178);
+              doc.text("Hindi", 110, 184);
+              doc.text("Bhojpuri", 110, 190);
+              doc.text("Basic Kannada", 110, 196);
+
+              doc.setFontSize(14);
+              doc.setTextColor(59, 130, 246);
+              doc.text("HOBBIES & INTERESTS", 110, 205);
+              doc.setFontSize(10);
+              doc.setTextColor(0, 0, 0);
+              doc.text("Listening to music", 110, 213);
+              doc.text("Geopolitics", 110, 219);
+              doc.text("Defence information", 110, 225);
+              doc.text("Global affairs", 110, 231);
+
+              // Footer
+              doc.setFontSize(8);
+              doc.setTextColor(150, 150, 150);
+              doc.text(
+                "Generated from portfolio - " + new Date().toLocaleDateString(),
+                105,
+                280,
+                { align: "center" }
+              );
+
+              // Save the PDF
+              doc.save("Narendra_Yadav_Resume.pdf");
+
+              // Show success message
+              setTimeout(() => {
+                alert("✅ PDF Resume downloaded successfully!");
+              }, 500);
+            }
+
+            function downloadTextResume() {
+              // Fallback text resume
+              const resumeContent = `Narendra Yadav - Resume
+      ===============================
+
+      Personal Details:
+      -----------------
+      Address: Sri Vijaya Puram, Andaman & Nicobar Islands
+      Phone: +91 6296463498
+      Email: ny2361315@gmail.com
+
+      Career Objective:
+      -----------------
+      Driven by curiosity for technology and real-world problem solving, I seek opportunities that help me translate my academic knowledge into practical software development experience while contributing positively to the team and organisation.
+
+      Education:
+      ----------
+      • B.E - Computer Science Engineering
+        Malnad College of Engineering, Hassan
+        CGPA: 7.26
+
+      • 12th Grade
+        Khalsa Public Senior Secondary School
+        Percentage: 84%
+
+      • 10th Grade
+        Government Model Senior Secondary School
+        Percentage: 70%
+
+      Technical Skills:
+      -----------------
+      • Programming Languages: C, C++, Java, Python
+      • Web Technologies: HTML, CSS, JavaScript
+      • Database: MySQL
+      • Tools: VS Code
+      • Core CS Concepts: OOP, DSA, Operating System basics, Computer Networks basics
+
+      Certification:
+      --------------
+      • Social Network Analysis - NPTEL
+
+      Co-Curricular Activities:
+      -------------------------
+      • Participated in a 6-hour hackathon hosted by the DevOps team at MCE
+      • Participated in a 3-day Ideathon hosted by the IUCEE Club at MCE
+
+      Hobbies & Interests:
+      --------------------
+      Listening to music, geopolitics, defence information, global affairs
+
+      Languages Known:
+      ----------------
+      English, Hindi, Bhojpuri, Basic Kannada
+
+      ===============================
+      Generated from portfolio - ${new Date().toLocaleDateString()}`;
+
+              // Create and download text file
+              const blob = new Blob([resumeContent], { type: "text/plain" });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement("a");
+              a.href = url;
+              a.download = "Narendra_Yadav_Resume.txt";
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              URL.revokeObjectURL(url);
+
+              alert("✅ Resume downloaded as text file!");
+            }
+
+            // Contact form submission handler
+            const contactForm = document.getElementById("contactForm");
+            if (contactForm) {
+              contactForm.addEventListener("submit", function (e) {
+                e.preventDefault();
+
+                const name = document.getElementById("name").value;
+                const email = document.getElementById("email").value;
+                const message = document.getElementById("message").value;
+
+                // Show success message
+                alert(`Thank you ${name}! I'll get back to you soon at ${email}`);
+
+                contactForm.reset();
+              });
+            }
+    </script>
+  </body>
+</html>
